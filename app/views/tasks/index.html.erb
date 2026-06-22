@@ -1,0 +1,20 @@
+<% content_for :title, "Minhas tarefas" %>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Minhas tarefas</h1>
+    <%= link_to "➕ Nova tarefa", new_task_path, class: "btn" %>
+  </div>
+
+  <% if @tasks.any? %>
+    <div class="task-list" id="tasks">
+      <%= render @tasks %>
+    </div>
+  <% else %>
+    <div class="card empty">
+      <div class="icon">📭</div>
+      <p>Você ainda não tem tarefas. Que tal criar a primeira?</p>
+      <%= link_to "Criar tarefa", new_task_path, class: "btn" %>
+    </div>
+  <% end %>
+</div>

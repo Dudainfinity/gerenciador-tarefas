@@ -1,0 +1,44 @@
+<%= form_with(model: task) do |form| %>
+  <% if task.errors.any? %>
+    <div class="errors">
+      <strong><%= pluralize(task.errors.count, "erro impediu", "erros impediram") %> o salvamento:</strong>
+      <ul>
+        <% task.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Título" %>
+    <%= form.text_field :title, placeholder: "O que precisa ser feito?", autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Descrição" %>
+    <%= form.textarea :description, placeholder: "Detalhes (opcional)" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :priority, "Prioridade" %>
+    <%= form.select :priority,
+          Task.priorities.keys.map { |p| [p.capitalize, p] },
+          {}, { } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :due_date, "Prazo" %>
+    <%= form.date_field :due_date %>
+  </div>
+
+  <div class="field checkbox-field">
+    <%= form.checkbox :done %>
+    <%= form.label :done, "Concluída" %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "Salvar", class: "btn" %>
+    <%= link_to "Cancelar", tasks_path, class: "btn secondary" %>
+  </div>
+<% end %>

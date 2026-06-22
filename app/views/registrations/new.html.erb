@@ -1,0 +1,37 @@
+<div class="auth-wrap">
+  <div class="auth-card card">
+    <h1>Criar conta</h1>
+    <p class="sub">Comece a organizar suas tarefas em segundos.</p>
+
+    <%= form_with model: @user, url: registration_path do |form| %>
+      <% if @user.errors.any? %>
+        <div class="errors">
+          <strong>Não foi possível criar a conta:</strong>
+          <ul>
+            <% @user.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :email_address, "E-mail" %>
+        <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "voce@exemplo.com" %>
+      </div>
+      <div class="field">
+        <%= form.label :password, "Senha" %>
+        <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Mínimo de 6 caracteres", maxlength: 72 %>
+      </div>
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirmar senha" %>
+        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repita a senha", maxlength: 72 %>
+      </div>
+      <div class="form-actions">
+        <%= form.submit "Criar conta", class: "btn" %>
+      </div>
+    <% end %>
+
+    <p class="alt">Já tem conta? <%= link_to "Entrar", new_session_path %></p>
+  </div>
+</div>

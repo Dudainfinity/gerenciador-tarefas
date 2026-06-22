@@ -1,0 +1,32 @@
+<div id="<%= dom_id task %>" class="task prio-<%= task.priority %> <%= "done" if task.done? %>">
+  <div>
+    <%= button_to task_path(task, task: { done: !task.done? }), method: :patch,
+          class: "btn small secondary", title: task.done? ? "Marcar como pendente" : "Concluir" do %>
+      <%= task.done? ? "✓" : "○" %>
+    <% end %>
+  </div>
+
+  <div class="body">
+    <p class="task-title"><%= link_to task.title, task %></p>
+    <% if task.description.present? %>
+      <p class="desc"><%= truncate(task.description, length: 140) %></p>
+    <% end %>
+    <div class="meta">
+      <span class="badge <%= task.priority %>">Prioridade: <%= task.priority.capitalize %></span>
+      <% if task.due_date.present? %>
+        <% if task.atrasada? %>
+          <span class="badge atrasada">⏰ Atrasada — <%= l(task.due_date, format: :long) %></span>
+        <% else %>
+          <span class="badge">📅 <%= l(task.due_date, format: :long) %></span>
+        <% end %>
+      <% end %>
+      <span class="badge <%= task.done? ? "ok" : "" %>"><%= task.done? ? "Concluída" : "Pendente" %></span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= link_to "Editar", edit_task_path(task), class: "btn small secondary" %>
+    <%= button_to "Excluir", task, method: :delete, class: "btn small danger",
+          form: { data: { turbo_confirm: "Excluir esta tarefa?" } } %>
+  </div>
+</div>

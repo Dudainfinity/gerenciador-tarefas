@@ -1,0 +1,12 @@
+<% content_for :title, @task.title %>
+
+<div class="container">
+  <div class="page-head">
+    <h1>Detalhes da tarefa</h1>
+    <%= link_to "← Voltar", tasks_path, class: "btn secondary" %>
+  </div>
+
+  <div class="task-list">
+    <%= render @task %>
+  </div>
+</div>
