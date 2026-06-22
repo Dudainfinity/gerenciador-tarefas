@@ -2,7 +2,7 @@
   <div>
     <%= button_to task_path(task, task: { done: !task.done? }), method: :patch,
           class: "btn small secondary", title: task.done? ? "Marcar como pendente" : "Concluir" do %>
-      <%= task.done? ? "✓" : "○" %>
+      <%= task.done? ? "" : "○" %>
     <% end %>
   </div>
 
@@ -17,7 +17,7 @@
         <% if task.atrasada? %>
           <span class="badge atrasada">⏰ Atrasada — <%= l(task.due_date, format: :long) %></span>
         <% else %>
-          <span class="badge">📅 <%= l(task.due_date, format: :long) %></span>
+          <span class="badge"><%= l(task.due_date, format: :long) %></span>
         <% end %>
       <% end %>
       <span class="badge <%= task.done? ? "ok" : "" %>"><%= task.done? ? "Concluída" : "Pendente" %></span>

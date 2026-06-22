@@ -1,4 +1,4 @@
-# ✅ Gerenciador de Tarefas
+# Gerenciador de Tarefas
 
 Aplicação web de gerenciamento de tarefas (to-do) construída com **Ruby on Rails 8**, com autenticação nativa, controle de prioridades, prazos e marcação de tarefas concluídas. Cada usuário enxerga e gerencia apenas as suas próprias tarefas.
 
@@ -6,19 +6,19 @@ Aplicação web de gerenciamento de tarefas (to-do) construída com **Ruby on Ra
 
 ---
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- 🔐 **Autenticação nativa do Rails 8** — cadastro, login, logout e recuperação de senha.
-- 👤 **Tarefas por usuário** — cada conta acessa somente as próprias tarefas (escopo garantido no controller).
-- 🎯 **Prioridades** — baixa, média e alta, com destaque visual por cor.
-- 📅 **Prazos** — defina uma data de entrega; tarefas vencidas são marcadas como **Atrasada**.
-- ☑️ **Concluir em um clique** — alterne entre pendente e concluída direto na lista.
-- 🌎 **Interface 100% em português (pt-BR)** — datas e mensagens localizadas.
-- 📱 **Layout responsivo** com tema escuro.
+- **Autenticação nativa do Rails 8** — cadastro, login, logout e recuperação de senha.
+- **Tarefas por usuário** — cada conta acessa somente as próprias tarefas (escopo garantido no controller).
+- **Prioridades** — baixa, média e alta, com destaque visual por cor.
+- **Prazos** — defina uma data de entrega; tarefas vencidas são marcadas como **Atrasada**.
+- **Concluir em um clique** — alterne entre pendente e concluída direto na lista.
+- **Interface 100% em português (pt-BR)** — datas e mensagens localizadas.
+- **Layout responsivo** com tema escuro.
 
 ---
 
-## 🖼️ Telas
+## Telas
 
 | Cadastro | Login |
 |----------|-------|
@@ -26,7 +26,7 @@ Aplicação web de gerenciamento de tarefas (to-do) construída com **Ruby on Ra
 
 ---
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - [Ruby](https://www.ruby-lang.org/) 3.2
 - [Ruby on Rails](https://rubyonrails.org/) 8.1
@@ -37,7 +37,7 @@ Aplicação web de gerenciamento de tarefas (to-do) construída com **Ruby on Ra
 
 ---
 
-## 🚀 Como rodar localmente
+## Como rodar localmente
 
 Pré-requisitos: **Ruby 3.2+** e **Bundler**.
 
@@ -60,7 +60,7 @@ Acesse **http://localhost:3000**, crie sua conta e comece a organizar suas taref
 
 ---
 
-## 📂 Estrutura principal
+## Estrutura principal
 
 ```
 app/
@@ -81,7 +81,7 @@ config/
 
 ---
 
-## 🧱 Modelo de dados
+## Modelo de dados
 
 **Task**
 
@@ -96,7 +96,7 @@ config/
 
 ---
 
-## 📌 Decisões de implementação
+## Decisões de implementação
 
 - O parâmetro `user_id` **não** é permitido no `task_params`: a tarefa é sempre associada ao usuário autenticado (`Current.user`), evitando que alguém crie tarefas para outra conta.
 - `done` recebe `default: false, null: false` na migração, garantindo que toda tarefa comece como pendente.
@@ -104,10 +104,10 @@ config/
 
 ---
 
-## 📄 Licença
+## Licença
 
 Projeto de uso livre para fins educacionais e de portfólio.
 
 ---
 
-Desenvolvido por **[Dudainfinity](https://github.com/Dudainfinity)** 💜
+Desenvolvido por **[Dudainfinity](https://github.com/Dudainfinity)**

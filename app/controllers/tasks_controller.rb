@@ -58,12 +58,12 @@ class TasksController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
+    # Usa callbacks para compartilhar setup/restrições comuns entre as actions.
     def set_task
       @task = Current.user.tasks.find(params.expect(:id))
     end
 
-    # Only allow a list of trusted parameters through.
+    # Permite apenas uma lista de parâmetros confiáveis.
     # user_id fica de fora de propósito: a task sempre pertence ao usuário logado.
     def task_params
       params.expect(task: [ :title, :description, :done, :priority, :due_date ])
